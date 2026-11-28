@@ -1,126 +1,195 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Eslatmalarim</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      padding: 48px 16px;
-      font-family: Arial, sans-serif;
-      color: #172554;
-      background: linear-gradient(rgba(10, 25, 55, .55), rgba(10, 25, 55, .55)), url("unversitet.jpg") center / cover fixed;
-    }
-    main {
-      max-width: 620px;
-      margin: 40px auto;
-      padding: 32px;
-      background: white;
-      border-radius: 20px;
-      box-shadow: 0 12px 35px #1e3a8a1a;
-    }
-    h1 { margin-top: 0; color: #1d4ed8; }
-    p { color: #64748b; }
-    form { display: flex; gap: 10px; margin: 24px 0; }
-    input {
-      flex: 1;
-      min-width: 0;
-      padding: 13px;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      font-size: 16px;
-    }
-    button {
-      padding: 13px 18px;
-      border: 0;
-      border-radius: 10px;
-      color: white;
-      background: #2563eb;
-      font-size: 16px;
-      cursor: pointer;
-    }
-    button:hover { background: #1d4ed8; }
-    li {
-      margin: 10px 0;
-      padding: 14px;
-      list-style: none;
-      background: #f1f5f9;
-      border-radius: 10px;
-    }
-    small { display: block; margin-top: 6px; color: #64748b; }
-    #status { min-height: 20px; color: #b91c1c; }
-    @media (max-width: 480px) {
-      main { padding: 22px; }
-      form { flex-direction: column; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talabalik xotiralari | 2025–2029</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:30px 14px;font-family:Arial,sans-serif;color:#172554;background:linear-gradient(#0b1b37aa,#0b1b37bb),url("unversitet.jpg") center/cover fixed}
+main{max-width:850px;margin:auto}
+header,.card{background:#ffffffed;border:1px solid #ffffff80;border-radius:20px;padding:24px;margin:14px 0;box-shadow:0 12px 35px #07152b55}
+header{text-align:center;padding:34px 20px}
+h1{margin:0;color:#1d4ed8;font-size:clamp(28px,6vw,44px)}
+header p,.muted{color:#64748b}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;margin:10px 0 5px;font-size:14px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit}
+button{padding:12px 16px;border:0;border-radius:10px;background:#2563eb;color:white;font-weight:bold;cursor:pointer}
+button:hover{background:#1d4ed8}
+form button{margin-top:12px}
+#chatList{height:340px;overflow:auto;padding:10px;background:#f1f5f9;border-radius:14px}
+.message{background:white;border-radius:12px;padding:12px;margin:9px 0;overflow-wrap:anywhere}
+.message img{display:block;max-width:100%;max-height:320px;margin-top:8px;border-radius:10px}
+.message small{display:block;margin-top:6px;color:#64748b}
+.row{display:flex;gap:10px;align-items:center}
+.row input{flex:1}
+#notice{color:#b91c1c;min-height:22px}
+[hidden]{display:none!important}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.row{align-items:stretch;flex-direction:column}header,.card{padding:18px}}
+</style>
 </head>
 <body>
-  <main>
-    <h1>📝 Eslatmalarim</h1>
-    <p>Kerakli eslatmangizni yozing — u saqlanib qoladi.</p>
+<main>
+<header>
+  <h1>🎓 Talabalik xotiralari</h1>
+  <p>Andijon davlat universiteti · 2025–2029</p>
+  <p>Birga o‘qiganlarimiz, do‘stligimiz va unutilmas damlarimiz uchun umumiy sahifa.</p>
+</header>
 
-    <form id="form">
-      <input id="name" placeholder="Eslatma matnini yozing..." maxlength="100" required>
-      <button type="submit">Saqlash</button>
+<p id="notice"></p>
+
+<section id="auth" class="grid">
+  <div class="card">
+    <h2>Ro‘yxatdan o‘tish</h2>
+    <p class="muted">Telefon yoki email kerak emas. Akkaunt ID raqamingiz avtomatik beriladi.</p>
+    <form id="registerForm">
+      <label>Ism</label><input name="first_name" required maxlength="100">
+      <label>Familiya</label><input name="last_name" required maxlength="100">
+      <label>Yo‘nalish</label><input name="direction" required maxlength="150">
+      <label>Davlat</label><input name="country" required maxlength="100">
+      <label>Shahar</label><input name="city" required maxlength="100">
+      <label>Parol (kamida 8 belgi)</label><input name="password" type="password" required minlength="8">
+      <button type="submit">Akkaunt yaratish</button>
     </form>
+  </div>
 
-    <p id="status"></p>
-    <ul id="list"></ul>
-  </main>
+  <div class="card">
+    <h2>Akkauntga kirish</h2>
+    <form id="loginForm">
+      <label>Akkaunt ID</label><input name="id" type="number" required>
+      <label>Parol</label><input name="password" type="password" required>
+      <button type="submit">Kirish</button>
+    </form>
+  </div>
+</section>
 
-  <script>
-    const API = "/.netlify/functions/api";
-    const form = document.getElementById("form");
-    const input = document.getElementById("name");
-    const list = document.getElementById("list");
-    const status = document.getElementById("status");
+<section id="app" hidden>
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <h2>Profilim</h2><button id="logout" type="button">Chiqish</button>
+    </div>
+    <p class="muted">Akkaunt ID: <strong id="accountId"></strong> — uni saqlab qo‘ying.</p>
+    <form id="profileForm" class="grid">
+      <div><label>Ism</label><input name="first_name" required></div>
+      <div><label>Familiya</label><input name="last_name" required></div>
+      <div><label>Yo‘nalish</label><input name="direction" required></div>
+      <div><label>Davlat</label><input name="country" required></div>
+      <div><label>Shahar</label><input name="city" required></div>
+      <div style="align-self:end"><button type="submit">Profilni saqlash</button></div>
+    </form>
+  </div>
 
-    async function loadNotes() {
-      try {
-        const response = await fetch(API);
-        if (!response.ok) throw new Error();
-        const notes = await response.json();
+  <div class="card">
+    <h2>💬 Umumiy chat</h2>
+    <div id="chatList"></div>
+    <form id="messageForm">
+      <label>Xabar</label>
+      <textarea name="body" rows="2" maxlength="2000" placeholder="Xotirangizni yoki xabaringizni yozing..."></textarea>
+      <label>Rasm qo‘shish (ixtiyoriy)</label>
+      <input id="photo" type="file" accept="image/*">
+      <button type="submit">Yuborish</button>
+    </form>
+  </div>
+</section>
+</main>
 
-        list.innerHTML = "";
-        notes.forEach(note => {
-          const item = document.createElement("li");
-          item.textContent = note.name;
+<script>
+const API="/.netlify/functions/api";
+const $=id=>document.getElementById(id);
+let me=null, timer=null;
 
-          const date = document.createElement("small");
-          date.textContent = new Date(note.created_at).toLocaleString("uz-UZ");
-          item.appendChild(date);
-          list.appendChild(item);
-        });
-      } catch {
-        status.textContent = "Eslatmalarni yuklab bo‘lmadi.";
-      }
+async function call(data){
+  const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+  const result=await r.json();
+  if(!r.ok) throw new Error(result.error||"Xatolik yuz berdi");
+  return result;
+}
+function showError(text){$("notice").textContent=text}
+function showApp(profile){
+  me=profile;
+  $("auth").hidden=true;
+  $("app").hidden=false;
+  $("accountId").textContent=profile.id;
+  for(const key of ["first_name","last_name","direction","country","city"])
+    $("profileForm").elements[key].value=profile[key]||"";
+  loadMessages();
+  clearInterval(timer);
+  timer=setInterval(loadMessages,5000);
+}
+async function loadMessages(){
+  try{
+    const data=await call({action:"messages"});
+    const box=$("chatList");
+    box.replaceChildren();
+    for(const m of data.messages){
+      const item=document.createElement("div"); item.className="message";
+      const title=document.createElement("strong");
+      title.textContent=`${m.first_name} ${m.last_name}`;
+      const text=document.createElement("div"); text.textContent=m.body||"";
+      item.append(title,text);
+      if(m.photo_data){const img=document.createElement("img");img.src=m.photo_data;img.alt="Chat rasmi";item.append(img)}
+      const date=document.createElement("small");date.textContent=new Date(m.created_at).toLocaleString("uz-UZ");
+      item.append(date);box.append(item);
     }
-
-    form.addEventListener("submit", async event => {
-      event.preventDefault();
-      status.textContent = "Saqlanmoqda...";
-
-      try {
-        const response = await fetch(API, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name: input.value.trim() })
-        });
-        if (!response.ok) throw new Error();
-
-        input.value = "";
-        status.textContent = "";
-        await loadNotes();
-      } catch {
-        status.textContent = "Saqlashda xato yuz berdi.";
-      }
+    box.scrollTop=box.scrollHeight;
+  }catch(e){showError(e.message)}
+}
+async function enterApp(){
+  try{const d=await call({action:"profile"});showApp(d.profile)}
+  catch{ $("auth").hidden=false; $("app").hidden=true; }
+}
+$("registerForm").addEventListener("submit",async e=>{
+  e.preventDefault();showError("");
+  const f=new FormData(e.target);
+  const data=Object.fromEntries(f.entries());
+  try{
+    const result=await call({action:"register",...data});
+    alert(`Akkaunt yaratildi! ID raqamingiz: ${result.id}\nUni saqlab qo‘ying.`);
+    showApp({id:result.id,...data});
+  }catch(err){showError(err.message)}
+});
+$("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();showError("");
+  const f=new FormData(e.target);
+  try{await call({action:"login",id:f.get("id"),password:f.get("password")});await enterApp()}
+  catch(err){showError(err.message)}
+});
+$("profileForm").addEventListener("submit",async e=>{
+  e.preventDefault();showError("");
+  const data=Object.fromEntries(new FormData(e.target).entries());
+  try{await call({action:"updateProfile",...data});showError("Profil saqlandi.");await enterApp()}
+  catch(err){showError(err.message)}
+});
+$("logout").addEventListener("click",async()=>{
+  try{await call({action:"logout"})}finally{location.reload()}
+});
+async function photoAsData(file){
+  const image=new Image(), url=URL.createObjectURL(file);
+  await new Promise((ok,no)=>{image.onload=ok;image.onerror=no;image.src=url});
+  const scale=Math.min(1,1000/Math.max(image.width,image.height));
+  const canvas=document.createElement("canvas");
+  canvas.width=Math.round(image.width*scale);canvas.height=Math.round(image.height*scale);
+  canvas.getContext("2d").drawImage(image,0,0,canvas.width,canvas.height);
+  URL.revokeObjectURL(url);
+  for(const quality of [.7,.55,.4]){
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",quality));
+    if(blob.size<600000)return await new Promise(resolve=>{
+      const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.readAsDataURL(blob)
     });
-
-    loadNotes();
-  </script>
+  }
+  throw new Error("Rasm hajmi katta. Kichikroq rasm tanlang.");
+}
+$("messageForm").addEventListener("submit",async e=>{
+  e.preventDefault();showError("");
+  const body=e.target.elements.body.value.trim(), file=$("photo").files[0];
+  try{
+    const photo_data=file?await photoAsData(file):null;
+    await call({action:"sendMessage",body,photo_data});
+    e.target.reset();await loadMessages();
+  }catch(err){showError(err.message)}
+});
+enterApp();
+</script>
 </body>
 </html>
