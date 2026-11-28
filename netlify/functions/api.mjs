@@ -181,7 +181,8 @@ export default async function handler(request) {
     if (action === "messages") {
       const [rows] = await db.execute(
         `SELECT m.id, m.body, m.photo_data, m.created_at,
-                st.id AS student_id, st.first_name, st.last_name
+                st.id AS student_id, st.first_name, st.last_name,
+st.direction, st.country, st.city
          FROM messages m
          JOIN students st ON st.id = m.student_id
          ORDER BY m.id DESC LIMIT 100`
