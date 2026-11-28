@@ -6,7 +6,7 @@ export default async (req) => {
     port: Number(process.env.DB_PORT || 4000),
     user: process.env.DB_USER,
     password: process.env.DB_PASS,
-    database: process.env.DB_NAME,
+    database: "test",
     ssl: { minVersion: "TLSv1.2", rejectUnauthorized: true },
   });
 
