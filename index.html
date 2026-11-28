@@ -27,6 +27,39 @@ form button{margin-top:12px}
 #notice{color:#b91c1c;min-height:22px}
 [hidden]{display:none!important}
 @media(max-width:650px){.grid{grid-template-columns:1fr}.row{align-items:stretch;flex-direction:column}header,.card{padding:18px}}
+  #app {
+  width: calc(100vw - 32px);
+  max-width: none;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+#app > .card:first-child {
+  max-width: 850px;
+  margin: 14px auto;
+}
+
+#app > .card:last-child {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 10px 0;
+  margin: 14px 0;
+}
+
+#app > .card:last-child h2,
+#app > .card:last-child label {
+  color: white;
+  text-shadow: 0 1px 4px #000;
+}
+
+#chatList {
+  height: calc(100vh - 330px);
+  min-height: 320px;
+  background: #ffffffed;
+}
 </style>
 </head>
 <body>
