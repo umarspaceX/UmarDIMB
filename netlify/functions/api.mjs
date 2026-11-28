@@ -47,7 +47,7 @@ async function currentStudent(db, request) {
   if (!token) return null;
 
   const [rows] = await db.execute(
-    `SELECT st.id, st.first_name, st.last_name, st.direction, st.country, st.city
+    `SELECT st.id, st.first_name, st.last_name, st.direction, st.country, st.city, st.avatar_data
      FROM sessions se
      JOIN students st ON st.id = se.student_id
      WHERE se.token_hash = ? AND se.expires_at > NOW()
@@ -182,7 +182,7 @@ export default async function handler(request) {
       const [rows] = await db.execute(
         `SELECT m.id, m.body, m.photo_data, m.created_at,
                 st.id AS student_id, st.first_name, st.last_name,
-st.direction, st.country, st.city
+st.direction, st.country, st.city, st.avatar_data
          FROM messages m
          JOIN students st ON st.id = m.student_id
          ORDER BY m.id DESC LIMIT 100`
