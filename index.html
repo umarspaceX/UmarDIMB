@@ -60,6 +60,19 @@ form button{margin-top:12px}
   min-height: 320px;
   background: #ffffffed;
 }
+  .profile-panel {
+  position: fixed;
+  z-index: 1000;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(340px, calc(100vw - 40px));
+  padding: 22px;
+  border-radius: 18px;
+  background: white;
+  color: #172554;
+  box-shadow: 0 15px 50px #0008;
+}
 </style>
 </head>
 <body>
@@ -116,6 +129,14 @@ form button{margin-top:12px}
   <div class="card">
     <h2>💬 Umumiy chat</h2>
     <div id="chatList"></div>
+
+<aside id="personPanel" class="profile-panel" hidden>
+  <button id="closeProfile" type="button">Yopish ✕</button>
+  <h3 id="personName"></h3>
+  <p>Yo‘nalish: <span id="personDirection"></span></p>
+  <p>Davlat: <span id="personCountry"></span></p>
+  <p>Shahar: <span id="personCity"></span></p>
+</aside>
     <form id="messageForm">
       <label>Xabar</label>
       <textarea name="body" rows="2" maxlength="2000" placeholder="Xotirangizni yoki xabaringizni yozing..."></textarea>
@@ -139,6 +160,18 @@ async function call(data){
   return result;
 }
 function showError(text){$("notice").textContent=text}
+  function openProfile(person) {
+  $("personName").textContent =
+    `${person.first_name} ${person.last_name}`;
+  $("personDirection").textContent = person.direction || "Ko‘rsatilmagan";
+  $("personCountry").textContent = person.country || "Ko‘rsatilmagan";
+  $("personCity").textContent = person.city || "Ko‘rsatilmagan";
+  $("personPanel").hidden = false;
+}
+
+$("closeProfile").addEventListener("click", () => {
+  $("personPanel").hidden = true;
+});
 function showApp(profile){
   me=profile;
   $("auth").hidden=true;
@@ -158,7 +191,9 @@ async function loadMessages(){
     for(const m of data.messages){
       const item=document.createElement("div"); item.className="message";
       const title=document.createElement("strong");
-      title.textContent=`${m.first_name} ${m.last_name}`;
+      title.textContent = `${m.first_name} ${m.last_name} · ${m.country}`;;
+      title.style.cursor = "pointer";
+title.addEventListener("click", () => openProfile(m));
       const text=document.createElement("div"); text.textContent=m.body||"";
       item.append(title,text);
       if(m.photo_data){const img=document.createElement("img");img.src=m.photo_data;img.alt="Chat rasmi";item.append(img)}
